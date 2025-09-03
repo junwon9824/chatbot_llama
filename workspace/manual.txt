@@ -1,0 +1,1 @@
+runall.sh is the whole process including embedding, making vector db, and starting streamlit . 

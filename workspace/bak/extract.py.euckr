@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*- # This line is essential for encoding.
+import PyPDF2
+from docx import Document
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.schema import Document as LangchainDocument
+
+def extract_text_from_pdf(pdf_path):
+    extracted_text = ""
+    try:
+        with open(pdf_path, 'rb') as file:
+            reader = PyPDF2.PdfReader(file)
+            for page_num in range(len(reader.pages)):
+                page = reader.pages[page_num]
+                page_text = page.extract_text()
+                if page_text:
+                    extracted_text += page_text + "\n"
+    except Exception as e:
+        print(f"Error extracting PDF text: {e}")
+    return extracted_text
+
+def extract_text_from_docx(docx_path):
+    extracted_text = ""
+    try:
+        document = Document(docx_path)
+        for paragraph in document.paragraphs:
+            extracted_text += paragraph.text + "\n"
+    except Exception as e:
+        print(f"Error extracting DOCX text: {e}")
+    return extracted_text
+
+def load_and_chunk_documents(doc_dir, chunk_size=500, chunk_overlap=50):
+    all_documents = []
+    import os
+    import glob
+
+    # Find all pdf and docx files within doc_dir
+    doc_paths = glob.glob(os.path.join(doc_dir, "**/*.pdf"), recursive=True) + \
+                glob.glob(os.path.join(doc_dir, "**/*.docx"), recursive=True)
+
+    for doc_path in doc_paths:
+        text = ""
+        if doc_path.lower().endswith(".pdf"):
+            text = extract_text_from_pdf(doc_path)
+        elif doc_path.lower().endswith(".docx"):
+            text = extract_text_from_docx(doc_path)
+        else:
+            continue # Ignore other file types
+
+        if text:
+            text_splitter = RecursiveCharacterTextSplitter(
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap,
+                length_function=len,
+                add_start_index=True,
+            )
+            chunks = text_splitter.create_documents([text], metadatas=[{"source": doc_path}])
+            all_documents.extend(chunks)
+    return all_documents

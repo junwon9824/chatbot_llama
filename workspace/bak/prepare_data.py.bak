@@ -1,0 +1,115 @@
+# /home/appuser/app/prepare_data.py
+
+import os
+# Gitlab API 연동을 위한 라이브러리
+import gitlab 
+# PyPDF2, python-docx, LangChain Text Splitter 등을 포함하는 extract.py 모듈
+from extract import load_and_chunk_documents 
+from langchain_community.embeddings import SentenceTransformerEmbeddings
+from langchain_chroma import Chroma
+
+# --- GitLab 설정 ---
+# **반드시 실제 GitLab Omnibus 서버 URL로 변경하세요**
+GITLAB_URL = "https://gitlab.inance.co.kr/" # 예: "https://your-gitlab-domain.com"
+# 보안상 환경 변수로 토큰을 전달하는 것이 가장 좋습니다.
+# Docker 컨테이너 실행 시 -e GITLAB_PRIVATE_TOKEN="YOUR_TOKEN" 으로 전달합니다.
+GITLAB_PRIVATE_TOKEN = os.getenv("GITLAB_PRIVATE_TOKEN") 
+# 챗봇에 사용할 문서가 있는 GitLab 프로젝트의 ID (GitLab 프로젝트 페이지에서 확인 가능)
+GITLAB_PROJECT_ID = "160" # 예: 12345
+# 문서를 가져올 브랜치 이름
+GITLAB_BRANCH = "main" 
+
+# --- 문서 및 DB 설정 ---
+# GitLab에서 다운로드한 문서가 임시로 저장될 컨테이너 내부 경로 (볼륨 마운트 영역)
+LOCAL_DOWNLOAD_DIR = "/home/appuser/app/documents_from_gitlab" 
+# 벡터 DB가 저장될 디렉토리 (볼륨 마운트 영역에 속하므로 호스트에도 저장됨)
+PERSIST_DIRECTORY = "/home/appuser/app/data/chroma_db_store"
+
+def download_gitlab_documents(gl_url, gl_token, project_id, branch_name, local_dir):
+    """
+    GitLab에서 지정된 프로젝트의 Word/PDF 문서를 로컬 디렉토리로 다운로드합니다.
+    """
+    if not gl_token:
+        print("오류: GitLab Private Access Token 환경 변수(GITLAB_PRIVATE_TOKEN)가 설정되지 않았습니다.")
+        print("Docker 컨테이너 실행 시 '-e GITLAB_PRIVATE_TOKEN=\"YOUR_TOKEN\"' 옵션을 사용해주세요.")
+        return False
+
+    # GitLab API 클라이언트 초기화
+    gl = gitlab.Gitlab(gl_url, private_token=gl_token)
+
+    try:
+        project = gl.projects.get(project_id)
+        # 로컬 다운로드 디렉토리 초기화 (기존 문서 삭제 후 새로 다운로드)
+        if os.path.exists(local_dir):
+            import shutil
+            shutil.rmtree(local_dir) # 기존 디렉토리와 내용 삭제
+        os.makedirs(local_dir) # 새롭게 디렉토리 생성
+        print(f"GitLab 프로젝트 '{project.name}'에서 문서 다운로드 시작 (브랜치: {branch_name})...")
+
+        # 프로젝트의 특정 브랜치에서 모든 파일 목록 가져오기
+        files = project.repository_tree(path='', ref=branch_name, recursive=True, all=True)
+        
+        downloaded_count = 0
+        for f in files:
+            # blob 타입 (파일)이고 확장자가 .pdf 또는 .docx 인 경우만 다운로드
+            if f['type'] == 'blob' and (f['name'].lower().endswith('.pdf') or f['name'].lower().endswith('.docx')):
+                # 파일 내용 다운로드
+                file_content = project.files.get(file_path=f['path'], ref=branch_name).decode()
+                # 파일 내용을 로컬 파일로 저장
+                local_file_path = os.path.join(local_dir, f['name'])
+                
+                # 파일 내용이 바이너리일 수 있으므로 'wb' 모드 사용
+                with open(local_file_path, 'wb') as df:
+                    # gitlab.pycon API는 content를 bytes로 반환하므로 바로 쓰기
+                    df.write(file_content)
+                print(f"   -> 다운로드 완료: {f['path']}")
+                downloaded_count += 1
+        
+        print(f"총 {downloaded_count}개의 워드/PDF 파일 다운로드 완료.")
+        return downloaded_count > 0
+
+    except gitlab.exceptions.GitlabError as e:
+        print(f"GitLab API 접근 오류: {e}")
+        print("  -> 프로젝트 ID, 토큰, URL을 확인하거나, 토큰에 'read_repository' 또는 'api' 권한이 있는지 확인하세요.")
+        return False
+    except Exception as e:
+        print(f"문서 다운로드 중 예상치 못한 오류 발생: {e}")
+        return False
+
+
+def prepare_chatbot_data_from_gitlab():
+    # 1. GitLab에서 문서 다운로드
+    print("1. GitLab 문서 다운로드 시작...")
+    if not download_gitlab_documents(GITLAB_URL, GITLAB_PRIVATE_TOKEN, 
+                                     GITLAB_PROJECT_ID, GITLAB_BRANCH, LOCAL_DOWNLOAD_DIR):
+        print("GitLab 문서 다운로드 실패. 데이터 준비를 중단합니다.")
+        return
+
+    # 2. 다운로드된 문서 로드 및 청크화 (extract.py 함수 사용)
+    print("2. 다운로드된 문서 로드 및 청크화 시작...")
+    # load_and_chunk_documents 함수는 이제 LOCAL_DOWNLOAD_DIR 에서 문서를 찾습니다.
+    documents = load_and_chunk_documents(LOCAL_DOWNLOAD_DIR)
+    if not documents:
+        print(f"경고: '{LOCAL_DOWNLOAD_DIR}' 디렉토리에서 처리할 문서가 없습니다.")
+        return
+    print(f"   -> 총 {len(documents)}개의 문서 청크 생성 완료.")
+
+    # 3. 임베딩 모델 로드
+    print("3. 임베딩 모델 로드...")
+    embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2") 
+
+    # 4. 벡터 데이터베이스 인덱싱
+    print("4. 벡터 데이터베이스 인덱싱 시작...")
+    os.makedirs(PERSIST_DIRECTORY, exist_ok=True)
+    vectordb = Chroma.from_documents(
+        documents=documents,
+        embedding=embeddings,
+        persist_directory=PERSIST_DIRECTORY
+    )
+    vectordb.persist()
+    print(f"   -> 벡터 데이터베이스 '{PERSIST_DIRECTORY}'에 성공적으로 인덱싱 완료!")
+    print("\n데이터 준비 과정 성공적으로 완료!")
+
+if __name__ == "__main__":
+    prepare_chatbot_data_from_gitlab()
+

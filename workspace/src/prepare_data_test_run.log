@@ -1,0 +1,46 @@
+1. GitLab 문서 다운로드 시작...
+GitLab 프로젝트 '프로젝트 표준 문서' archive 다운로드 시작 (브랜치: main)...
+archive 추출 완료. 대상 파일 수: 611
+2. 다운로드된 문서 로드 및 청크화 시작...
+/home/appuser/.pyenv/versions/chatbot_env/lib/python3.9/site-packages/PyPDF2/_cmap.py:142: PdfReadWarning: Advanced encoding /KSCms-UHC-H not implemented yet
+  warnings.warn(
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/A3. 증권업무관련 문서/파생상품 증거금 계산 정리(원본).pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/B1. 거래소전문/2014년 이후 Exture+ 거래소전문/--Exture+ 개발--/6차안내/[첨부1]국채선물 상품명 통일안 시행 공문.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/B2. 거래소 제도변경/20140714_파생상품시장+제도+개선사항+관련+회원사+설명회+개최.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C0. 아이낸스 솔루션별 문서/01. 프로젝트 제안서/대우증권 주식옵션LP/주식옵션 LP 시스템 구축 제안요청 RFP 공문.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C1. 솔루션별 추진전략/LP 화면 이미지.pdf
+/home/appuser/.pyenv/versions/chatbot_env/lib/python3.9/site-packages/PyPDF2/_cmap.py:142: PdfReadWarning: Advanced encoding /KSC-EUC-H not implemented yet
+  warnings.warn(
+/home/appuser/.pyenv/versions/chatbot_env/lib/python3.9/site-packages/PyPDF2/_cmap.py:142: PdfReadWarning: Advanced encoding /KSC-EUC-V not implemented yet
+  warnings.warn(
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[ELW-LP]호아소프트/ELW-LP 호아스프트.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[ELW-LP]호아소프트/파생 LP 호아소프트_대우_201502.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[FICC]코돈제작소_동부_20140226/동부증권 FICC 시스템 1.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[FICC]코돈제작소_동부_20140226/동부증권 FICC 시스템 2.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 사용자 메뉴얼 1.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 사용자 메뉴얼 2.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 사용자 메뉴얼 3.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 사용자 메뉴얼 4.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 사용자 메뉴얼 5.pdf
+incorrect startxref pointer(3)
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[OBMS]호아소프트_동부_20140226/OBMS 운영자 메뉴얼.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C2. 타사 솔루션 문서/[암호알고리즘]KISA_KB_20140221/KISA 암호알고리즘 및 키길이 이용 안내서.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C4. 서버자동주문 고객사별 매뉴얼/미래에셋증권/(미래에셋증권)서버자동주문 MTS 화면_2022.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C4. 서버자동주문 고객사별 매뉴얼/미래에셋증권/(미래에셋증권)서버자동주문 운영시스템 사용량 산정기준.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C4. 서버자동주문 고객사별 매뉴얼/미래에셋증권/(미래에셋증권)서버자동주문 운영자메뉴얼 v1.2.pdf
+[INFO] 내용 비어 건너뜀: /home/appuser/app/documents_from_gitlab/C4. 서버자동주문 고객사별 매뉴얼/현대차증권/(현대차증권)서버자동주문 HTS 메뉴얼.pdf
+[INFO] 총 청크 수: 5454 (파일 수: 178)
+   -> 총 5454개의 문서 청크 생성 완료.
+3. 임베딩 모델 로드...
+/home/appuser/app/src/prepare_data.py:332: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+4. 벡터 데이터베이스 인덱싱 시작...
+   -> 벡터 DB 생성 및 저장 완료: /home/appuser/app/data/chroma_db_store (컬렉션: gitlab_docs)

@@ -1,0 +1,237 @@
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+2025-09-02 04:02:44.086 Starting server...
+2025-09-02 04:02:44.086 Serving static content from /home/appuser/.pyenv/versions/3.9.18/envs/chatbot_env/lib/python3.9/site-packages/streamlit/static
+2025-09-02 04:02:44.089 Server started on port 8501
+2025-09-02 04:02:44.089 Runtime state: RuntimeState.INITIAL -> RuntimeState.NO_SESSIONS_CONNECTED
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.17.0.2:8501
+  External URL: http://211.240.28.239:8501
+
+2025-09-02 04:02:44.420 Setting up signal handler
+2025-09-02 04:02:49.499 No singleton. Registering one.
+2025-09-02 04:02:49.502 Watcher created for /home/appuser/app/src/pages
+2025-09-02 04:02:49.504 Watcher created for /home/appuser/app/src/app.py
+2025-09-02 04:02:49.504 AppSession initialized (id=489f067c-03d0-4a36-ae53-7e177566aaaa)
+2025-09-02 04:02:49.504 Created new session for client 140566721906576. Session ID: 489f067c-03d0-4a36-ae53-7e177566aaaa
+2025-09-02 04:02:49.504 Runtime state: RuntimeState.NO_SESSIONS_CONNECTED -> RuntimeState.ONE_OR_MORE_SESSIONS_CONNECTED
+2025-09-02 04:02:49.508 Received the following back message:
+rerun_script {
+  widget_states {
+  }
+}
+
+2025-09-02 04:02:49.508 Beginning script thread
+2025-09-02 04:02:49.509 Running script RerunData(widget_states=)
+2025-09-02 04:02:49.509 Disconnecting files for session with ID 489f067c-03d0-4a36-ae53-7e177566aaaa
+2025-09-02 04:02:49.509 Sessions still active: dict_keys([])
+2025-09-02 04:02:49.510 Files: 0; Sessions with files: 0
+2025-09-02 04:02:49.511 Fatal script error: 'utf-8' codec can't decode byte 0xed in position 1081: invalid continuation byte
+2025-09-02 04:03:13.670 Watcher created for /home/appuser/app/src/app.py
+2025-09-02 04:03:13.670 AppSession initialized (id=d9565305-1599-435b-9496-df0d7cd2ea35)
+2025-09-02 04:03:13.670 Created new session for client 140566701721152. Session ID: d9565305-1599-435b-9496-df0d7cd2ea35
+2025-09-02 04:03:13.671 Runtime state: RuntimeState.ONE_OR_MORE_SESSIONS_CONNECTED -> RuntimeState.ONE_OR_MORE_SESSIONS_CONNECTED
+2025-09-02 04:03:13.679 Received the following back message:
+rerun_script {
+  widget_states {
+  }
+  page_script_hash: "a8679a2d06f88f7fdf5c80d2679bdc2b"
+}
+
+2025-09-02 04:03:13.679 Beginning script thread
+2025-09-02 04:03:13.680 Running script RerunData(widget_states=, page_script_hash='a8679a2d06f88f7fdf5c80d2679bdc2b')
+2025-09-02 04:03:13.680 Disconnecting files for session with ID d9565305-1599-435b-9496-df0d7cd2ea35
+2025-09-02 04:03:13.680 Sessions still active: dict_keys([])
+2025-09-02 04:03:13.680 Files: 0; Sessions with files: 0
+2025-09-02 04:03:13.681 Fatal script error: 'utf-8' codec can't decode byte 0xed in position 1081: invalid continuation byte
+2025-09-02 06:42:47.884 File/dir timestamp did not change: /home/appuser/app/src/app.py
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/prepare_data.log.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/prepare_data_test_run.log.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/prepare_data.py.20250902.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/__pycache__/extract.cpython-39.pyc.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/__pycache__.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/extract.py.20250902.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/prepare_data.py.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src/extract.py.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+2025-09-02 06:42:47.885 Ignoring changed path /home/appuser/app/src.
+Watched_paths: {'/home/appuser/app/src/pages': WatchedPath(md5='5946ade7ba448f6bfb67814ac8d48d14', glob_pattern='*.py', allow_nonexistent=True, on_changed=<blinker.base.Signal object at 0x7fd83cd57b80>), '/home/appuser/app/src/app.py': WatchedPath(md5='e7ad2a92ec9f9ca4975168e7455f3058', modification_time=1756653151.2452896, on_changed=<blinker.base.Signal object at 0x7fd83cd57e20>)}
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.17.0.2:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:59: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:65: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-02 07:32:37.792 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 07:32:43.754 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 07:32:58.755 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 07:33:24.695 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.18.0.3:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:59: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:65: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-02 10:45:38.223 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 10:46:18.395 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 10:46:27.710 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 10:46:32.780 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.18.0.3:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:59: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:65: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-02 23:02:31.681 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:02:31.813 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:02:38.847 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:03:20.443 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:10:25.168 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.17.0.2:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:60: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:69: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-02 23:32:41.521 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:32:44.414 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:32:44.624 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:35:07.132 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-02 23:35:12.827 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:08:51.065 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:08:52.276 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:08:53.172 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:09:20.215 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:09:20.507 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:10:01.652 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:10:26.014 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:10:26.283 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:15:05.407 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:27:22.624 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:27:22.895 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 00:27:23.166 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.18.0.3:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:60: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:69: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-03 01:16:45.348 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 01:17:19.765 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 01:17:25.326 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 01:17:25.605 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://172.18.0.3:8501
+  External URL: http://211.240.28.239:8501
+
+/home/appuser/app/src/app.py:79: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the :class:`~langchain-huggingface package and should be used instead. To use it run `pip install -U :class:`~langchain-huggingface` and import as `from :class:`~langchain_huggingface import HuggingFaceEmbeddings``.
+  embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+/home/appuser/app/src/app.py:88: LangChainDeprecationWarning: The class `Ollama` was deprecated in LangChain 0.3.1 and will be removed in 1.0.0. An updated version of the class exists in the :class:`~langchain-ollama package and should be used instead. To use it run `pip install -U :class:`~langchain-ollama` and import as `from :class:`~langchain_ollama import OllamaLLM``.
+  llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+2025-09-03 03:29:47.429 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 03:29:47.557 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2025-09-03 03:30:24.390 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (ko_KR.UTF-8)
+Usage: streamlit run [OPTIONS] TARGET [ARGS]...
+Try 'streamlit run --help' for help.
+
+Error: Streamlit requires raw Python (.py) files, not .portPORT.
+For more information, please see https://docs.streamlit.io

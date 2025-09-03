@@ -1,0 +1,12 @@
+PyPDF2
+python-docx
+langchain
+langchain-chroma
+langchain-community
+langchain-core
+sentence-transformers==2.7.0
+ollama==0.1.8
+streamlit==1.36.0
+transformers[cpu]==4.42.3
+python-gitlab==4.4.0
+pysqlite3-binary 

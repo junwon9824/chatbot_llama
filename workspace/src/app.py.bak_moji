@@ -1,0 +1,120 @@
+# -*- coding: utf-8 -*-
+# Resolve sqlite3 version issue by forcing pysqlite3 load
+import sys
+import os
+
+# Set environment variable for chromadb to ignore sqlite version check
+os.environ['SQLITE_IGNORE_SQLITE_VERSION_CHECK'] = '1'
+
+try:
+    import pysqlite3
+    sys.modules['sqlite3'] = pysqlite3 
+except ImportError:
+    print("WARNING: 'pysqlite3-binary' not found. Falling back to system's default sqlite3. This may cause issues with ChromaDB.")
+
+import streamlit as st
+from langchain_community.embeddings import SentenceTransformerEmbeddings
+from langchain_chroma import Chroma
+from langchain_community.llms import Ollama
+from langchain.prompts import PromptTemplate
+from langchain.chains import RetrievalQA
+
+# --- Configuration ---
+PERSIST_DIRECTORY = "/home/appuser/app/data/chroma_db_store"
+OLLAMA_BASE_URL = "http://ollama-server:11434" # Ollama ì»¨íì´ë ì£¼ì
+LLM_MODEL = "llama3:8b-instruct-q4_K_M" # ì¬ì©í  Llama 3 ëª¨ë¸ (Ollamaì ë¤ì´ë¡ëë ëª¨ë¸)
+
+# Streamlit UI
+st.set_page_config(page_title="GitLab ë´ë¶ ë¬¸ì ì±ë´", layout="centered")
+st.title("í ½í±¨âí ½í²» GitLab ë´ë¶ ë¬¸ì ì±ë´")
+
+# --- Initialize Session State for Chat History ---
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+if "qa_chain" not in st.session_state:
+    st.session_state.qa_chain = None
+
+# --- Custom Prompt Template for Llama 3 ---
+# Llama 3 ëª¨ë¸ì ë§ê² íë¡¬íí¸ ííë¦¿ ì¡°ì 
+template = """
+You are a helpful assistant for GitLab internal documents.
+Answer the question based ONLY on the following context. If you don't know the answer, just say you don't know. DO NOT try to make up an answer.
+
+Context:
+{context}
+
+Question: {question}
+Answer:
+"""
+PROMPT = PromptTemplate(
+    template=template, input_variables=["context", "question"]
+)
+
+# --- Initialize QA Chain (Cached to prevent re-initialization) ---
+@st.cache_resource
+def initialize_qa_chain():
+    st.write("ì±ë´ ë¡ë© ì¤... (ìµì´ ë¡ë©ì ìê°ì´ ê±¸ë¦´ ì ììµëë¤)")
+    try:
+        # Load embedding model
+        embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+
+        # Load existing vector database
+        vectordb = Chroma(persist_directory=PERSIST_DIRECTORY, embedding_function=embeddings)
+        
+        # Initialize Ollama LLM
+        llm = Ollama(base_url=OLLAMA_BASE_URL, model=LLM_MODEL)
+
+        # Create QA chain
+        qa_chain = RetrievalQA.from_chain_type(
+            llm=llm,
+            chain_type="stuff", # Simple stuffing of context into prompt
+            retriever=vectordb.as_retriever(search_kwargs={"k": 3}), # Retrieve top 3 relevant chunks
+            return_source_documents=True, # Return sources for verification
+            chain_type_kwargs={"prompt": PROMPT} # Apply custom prompt
+        )
+        st.success("ì±ë´ ë¡ë© ìë£!")
+        return qa_chain
+    except Exception as e:
+        st.error(f"ì±ë´ ë¡ë© ì¤ ì¤ë¥ ë°ì: {e}. Ollama ìë²ì ë²¡í° DB ê²½ë¡ë¥¼ íì¸íì¸ì.")
+        return None
+
+if st.session_state.qa_chain is None:
+    st.session_state.qa_chain = initialize_qa_chain()
+
+# --- Display Chat Messages from History ---
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# --- User Input ---
+if prompt := st.chat_input("GitLab ë´ë¶ ë¬¸ìì ëí´ ì§ë¬¸íì¸ì..."):
+    # Add user message to chat history
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    # Get response from QA chain
+    with st.chat_message("assistant"):
+        message_placeholder = st.empty()
+        full_response = ""
+        
+        if st.session_state.qa_chain:
+            try:
+                response = st.session_state.qa_chain.invoke({"query": prompt}) # Use invoke for LCEL
+                full_response = response.get("result", "ëµë³ì ìì±í  ì ììµëë¤.")
+                
+                # Optionally display source documents
+                if "source_documents" in response and response["source_documents"]:
+                    sources = "\n\n**ì°¸ê³  ë¬¸ì:**\n"
+                    for doc in response["source_documents"]:
+                        sources += f"- {doc.metadata.get('source', 'Unknown source')}\n"
+                    full_response += sources
+
+            except Exception as e:
+                full_response = f"ì§ì ì²ë¦¬ ì¤ ì¤ë¥ ë°ì: {e}"
+        else:
+            full_response = "ì±ë´ì´ ìì§ ë¡ë©ëì§ ììê±°ë ì¤ë¥ê° ë°ìíìµëë¤."
+
+        message_placeholder.markdown(full_response)
+        st.session_state.messages.append({"role": "assistant", "content": full_response})
+
